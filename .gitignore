@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.python-version
+
+# Tests / couverture
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Données brutes / temporaires (la base MVP et le modèle entraîné sont versionnés)
+data/raw/
+data/interim/
+data/*.csv
+data/*.sqlite
+!data/.gitkeep
+!data/goutte_deau.db
+!models/.gitkeep
+!models/rain_risk_model.joblib
+!artifacts/.gitkeep
+!artifacts/metrics.json
+artifacts/*
+!artifacts/metrics.json
+models/*.pkl
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Exports
+!docs/exports/.gitkeep
+!docs/exports/rapport.pdf
+!docs/exports/rapport.html

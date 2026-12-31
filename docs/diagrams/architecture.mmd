@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph Sources
+    OM[Open-Meteo Archive]
+    IC[Infoclimat / SYNOP]
+    IoT[[Capteurs IoT – phase ultérieure]]
+  end
+
+  subgraph MVP["MVP Goutte d'Eau"]
+    COL[Collecteur Python]
+    CLN[Nettoyage]
+    DB[(SQLite observations nettoyées)]
+    TR[Entraînement GB léger]
+    MD[(Modèle .joblib)]
+    API[FastAPI /predict /health]
+    UI[Streamlit]
+  end
+
+  subgraph Clients
+    AGR[Agriculteurs]
+    OPS[France Météo ops]
+  end
+
+  OM --> COL
+  IC -.-> COL
+  IoT -.-> COL
+  COL --> CLN --> DB
+  DB --> TR --> MD
+  MD --> API
+  DB --> API
+  API --> UI
+  UI --> AGR
+  API --> OPS
