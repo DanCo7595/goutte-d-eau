@@ -1,0 +1,83 @@
+{
+  "train": {
+    "accuracy": 0.893223819301848,
+    "precision": 0.8789237668161435,
+    "recall": 0.7935222672064778,
+    "f1": 0.8340425531914893,
+    "roc_auc": 0.9609062629527443,
+    "brier": 0.08090054525200142,
+    "confusion_matrix": [
+      [
+        913,
+        54
+      ],
+      [
+        102,
+        392
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.8633879781420765,
+    "precision": 0.8426966292134831,
+    "recall": 0.6756756756756757,
+    "f1": 0.75,
+    "roc_auc": 0.9197668256491786,
+    "brier": 0.10336721533213084,
+    "confusion_matrix": [
+      [
+        241,
+        14
+      ],
+      [
+        36,
+        75
+      ]
+    ]
+  },
+  "baseline_climatology": {
+    "accuracy": 0.6967213114754098,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "brier": 0.21251496122126864,
+    "confusion_matrix": [
+      [
+        255,
+        0
+      ],
+      [
+        111,
+        0
+      ]
+    ],
+    "climatology_rate": 0.3381245722108145
+  },
+  "n_train": 1461,
+  "n_test": 366,
+  "n_total": 1827,
+  "region": "Occitanie",
+  "features": [
+    "temp_mean_c",
+    "humidity_mean_pct",
+    "pressure_mean_hpa",
+    "wind_max_kmh",
+    "cloud_cover_pct",
+    "precip_lag1_mm",
+    "precip_lag3_mm",
+    "temp_lag1_c",
+    "humidity_lag1_pct",
+    "doy_sin",
+    "doy_cos",
+    "month"
+  ],
+  "rain_threshold_mm": 1.0,
+  "model_type": "GradientBoostingClassifier",
+  "train_start": "2021-12-30",
+  "train_end": "2025-12-29",
+  "test_start": "2025-12-30",
+  "test_end": "2026-12-30",
+  "positive_rate_train": 0.3381245722108145,
+  "positive_rate_test": 0.30327868852459017
+}

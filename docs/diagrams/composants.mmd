@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph Presentation
+    ST[ui/streamlit_app.py]
+    SW[OpenAPI /docs]
+  end
+
+  subgraph Application
+    APImain[goutte_deau.api.main]
+    PRED[goutte_deau.model.predict]
+    TRAIN[goutte_deau.model.train]
+    EVAL[goutte_deau.model.evaluate]
+  end
+
+  subgraph Domaine
+    FEAT[features + cleaning]
+    COLL[collect.open_meteo / infoclimat]
+  end
+
+  subgraph Infrastructure
+    CFG[config Settings / .env]
+    SQLITE[(data/goutte_deau.db)]
+    ART[models/*.joblib]
+    MET[artifacts/metrics.json]
+  end
+
+  ST -->|HTTP GET| APImain
+  SW --- APImain
+  APImain --> PRED
+  PRED --> ART
+  PRED --> SQLITE
+  TRAIN --> FEAT --> SQLITE
+  TRAIN --> ART
+  TRAIN --> EVAL --> MET
+  COLL --> FEAT
+  COLL --> SQLITE
+  CFG --- APImain
+  CFG --- COLL
+  CFG --- TRAIN
